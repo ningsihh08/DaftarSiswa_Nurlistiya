@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+    <title>Daftar Siswa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+<div class="app">
+    <div class="header">
+        <div class="topbar"></div>
+        <div class="hero">
+            <div class="hero-text">
+                <h1>Daftar Siswa</h1>
+                <p>Kelola data siswa dengan mudah</p>
+            </div>
+            <div class="hero-image">
+                <img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Graduation Cap">
+            </div>
+        </div>
+        <div class="wave"></div>
+    </div>
+
+    <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" placeholder="Cari siswa berdasarkan nama/NISN...">
+        <i class="fa-solid fa-sliders"></i>
+    </div>
+
+    <div class="add-card" onclick="openModal()">
+        <div class="add-left">
+            <div class="plus">
+                <i class="fa-solid fa-plus"></i>
+            </div>
+            <div class="add-text">
+                <h3>Tambah Siswa Baru</h3>
+                <p>Klik untuk menambah data siswa</p>
+            </div>
+        </div>
+        <i class="fa-solid fa-chevron-right"></i>
+    </div>
+
+    <div id="homePage">
+        <div class="section-title">
+            <h2>📑 Data Siswa</h2>
+            <div class="badge" id="studentCount">0 siswa</div>
+        </div>
+        <div class="student-list" id="studentList"></div>
+    </div>
+
+    <div class="stats-page" id="statsPage">
+        <div class="stats-header">
+            <h2>📊 Statistik</h2>
+            <p>Data keseluruhan siswa</p>
+        </div>
+        
+        <div class="stats-container">
+            <div class="stats-main-card">
+                <h3 id="totalStudent">0</h3>
+                <p>Total Siswa</p>
+            </div>
+
+            <div class="stats-row">
+                <div class="stats-sub-card card-aktif">
+                    <h3 id="activeStudent">0</h3>
+                    <p>Siswa Aktif</p>
+                </div>
+                <div class="stats-sub-card card-nonactive">
+                    <h3 id="nonactiveStudent">0</h3>
+                    <p>Siswa Nonaktif</p>
+                </div>
+            </div>
+
+            <div class="stats-row">
+                <div class="stats-sub-card card-cowok">
+                    <h3 id="maleStudent">0</h3>
+                    <p>Laki-laki</p>
+                </div>
+                <div class="stats-sub-card card-cewek">
+                    <h3 id="femaleStudent">0</h3>
+                    <p>Perempuan</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="jurusan-box">
+            <h3>Data Jurusan</h3>
+            <div id="jurusanData"></div>
+        </div>
+    </div>
+
+    <div class="fab" onclick="openModal()">
+        <i class="fa-solid fa-plus"></i>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-item active" id="navHome" onclick="openHome()">
+            <i class="fa-solid fa-users"></i>
+            <span>Siswa</span>
+        </div>
+        <div class="nav-item" id="navStats" onclick="openStats()">
+            <i class="fa-solid fa-chart-column"></i>
+            <span>Statistik</span>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <h2 id="modalTitle">Tambah Siswa</h2>
+        
+        <input type="number" id="nisn" placeholder="NISN (10 Digit)">
+        <input type="text" id="name" placeholder="Nama Lengkap">
+        <input type="text" id="kelas" placeholder="Kelas (contoh: XII)">
+        
+        <select id="jurusan" class="input-select">
+            <option value="">Pilih Jurusan</option>
+            <option value="PPLG">PPLG</option>
+            <option value="TJKT">TJKT</option>
+            <option value="BC">BC</option>
+            <option value="ULP">ULP</option>
+            <option value="TKIN">TKIN</option>
+            <option value="ELKA">ELKA</option>
+            <option value="OTO">OTO</option>
+            <option value="TGP">TGP</option>
+        </select>
+
+        <input type="text" id="ttl" placeholder="Tanggal Lahir (TTL)" onfocus="(this.type='date')" onblur="if(!this.value)this.type='text'">
+
+        <select id="gender" class="input-select">
+            <option value="">Jenis Kelamin</option>
+            <option value="Laki-laki">Laki-laki</option>
+            <option value="Perempuan">Perempuan</option>
+        </select>
+
+        <select id="status" class="input-select">
+            <option value="">Status Siswa</option>
+            <option value="Aktif">Aktif</option>
+            <option value="Nonaktif">Nonaktif</option>
+        </select>
+
+        <div class="warning-box" id="warningBox">
+            ⚠️ Wajib diisi semua!
+        </div>
+
+        <div class="modal-buttons">
+            <button class="cancel-btn" onclick="closeModal()">Batal</button>
+            <button class="save-btn" onclick="saveStudent()">Simpan Data</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="detailModal">
+    <div class="modal-content detail-content">
+        <div class="detail-header">
+            <div class="detail-avatar">
+                <img id="detailImage" src="" alt="Avatar">
+            </div>
+            <h2 id="detailName">Nama Siswa</h2>
+            <span class="detail-badge-status" id="detailStatus">Aktif</span>
+        </div>
+        <hr class="divider">
+        <div class="detail-body">
+            <div class="detail-item">
+                <i class="fa-solid fa-id-card"></i>
+                <div>
+                    <small>NISN</small>
+                    <p id="detailNisn">-</p>
+                </div>
+            </div>
+            <div class="detail-item">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <div>
+                    <small>Kelas & Jurusan</small>
+                    <p id="detailKelasJurusan">-</p>
+                </div>
+            </div>
+            <div class="detail-item">
+                <i class="fa-solid fa-calendar-days"></i>
+                <div>
+                    <small>Tanggal Lahir</small>
+                    <p id="detailTtl">-</p>
+                </div>
+            </div>
+            <div class="detail-item">
+                <i class="fa-solid fa-venus-mars"></i>
+                <div>
+                    <small>Jenis Kelamin</small>
+                    <p id="detailGender">-</p>
+                </div>
+            </div>
+        </div>
+        <button class="close-detail-btn" onclick="closeDetailModal()">Tutup</button>
+    </div>
+</div>
+
+<div class="modal" id="deleteModal">
+    <div class="modal-content delete-confirm-content">
+        <div class="delete-icon-box">
+            <i class="fa-solid fa-trash-can"></i>
+        </div>
+        <h2>Hapus Data Siswa?</h2>
+        <p>Apakah kamu yakin ingin menghapus data <b id="deleteTargetName">Siswa</b>? Tindakan ini bisa dibatalkan.</p>
+        <div class="modal-buttons">
+            <button class="cancel-btn" onclick="closeDeleteModal()">Batal</button>
+            <button class="confirm-delete-btn" onclick="confirmDeleteAction()">Ya, Hapus</button>
+        </div>
+    </div>
+</div>
+
+<script src="js/index.js"></script>
+</body>
+</html>

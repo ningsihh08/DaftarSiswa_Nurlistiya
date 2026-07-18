@@ -1,0 +1,593 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #fff1f6;
+    overflow-x: hidden;
+}
+
+/* Kunci utama agar pas di semua layar HP dan tidak nge-zoom */
+.app {
+    width: 100vw;
+    min-height: 100vh;
+    background: #fff7fa;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.header {
+    background: linear-gradient(135deg, #ff5c9f, #ff7eb6);
+    height: 200px;
+    padding: 20px;
+    position: relative;
+}
+
+.wave {
+    position: absolute;
+    bottom: -30px;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background: #fff7fa;
+    border-radius: 50%;
+}
+
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.hero-text h1 {
+    font-size: 32px;
+    color: white;
+}
+
+.hero-text p {
+    margin-top: 4px;
+    color: white;
+    font-size: 14px;
+}
+
+.hero-image {
+    width: 75px;
+    height: 75px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.hero-image img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+.search-box {
+    margin: 20px;
+    background: white;
+    padding: 12px 16px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    flex: 1;
+    background: none;
+    font-size: 14px;
+}
+
+.add-card {
+    margin: 20px;
+    padding: 15px;
+    border-radius: 20px;
+    background: #fff0f5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 2px solid #ffd8e8;
+}
+
+.add-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.plus {
+    width: 50px;
+    height: 50px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #ff4f95, #ff7eb6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 20px;
+}
+
+.add-text h3 {
+    font-size: 15px;
+}
+
+.add-text p {
+    font-size: 12px;
+    color: #666;
+}
+
+.section-title {
+    margin: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.badge {
+    background: #ff5c9f;
+    padding: 5px 12px;
+    border-radius: 15px;
+    color: white;
+    font-size: 12px;
+}
+
+/* LIST SISWA */
+.student-list {
+    padding: 0 20px 120px;
+}
+
+.student-card {
+    background: white;
+    padding: 12px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    gap: 10px;
+}
+
+.student-left {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+}
+
+.avatar {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #f5f5f5;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #ffd8e8;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.student-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.student-info h3 {
+    font-size: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.student-info p {
+    color: #ff4f95;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.student-info small {
+    color: #999;
+    font-size: 11px;
+}
+
+.student-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.action-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 14px;
+}
+
+.edit { background: #ffbf1f; }
+.delete { background: #ff5b66; }
+
+/* FIX LAYOUT STATISTIK SECARA PENUH */
+.stats-page {
+    display: none;
+    padding: 20px 20px 120px;
+}
+
+.stats-header h2 {
+    color: #333;
+    font-size: 22px;
+}
+
+.stats-header p {
+    color: #999;
+    font-size: 13px;
+}
+
+.stats-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.stats-main-card {
+    width: 100%;
+    background: white;
+    padding: 18px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+
+.stats-main-card h3 {
+    font-size: 32px;
+    color: #ff4f95;
+}
+
+.stats-main-card p {
+    font-size: 14px;
+    color: #555;
+    font-weight: 500;
+}
+
+.stats-row {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+}
+
+.stats-sub-card {
+    flex: 1;
+    padding: 16px 10px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+
+.stats-sub-card h3 {
+    font-size: 26px;
+    margin-bottom: 2px;
+}
+
+.stats-sub-card p {
+    font-size: 12px;
+    color: #555;
+    font-weight: 500;
+}
+
+.card-aktif { background: #e8fff1; }
+.card-aktif h3 { color: #10b981; }
+
+.card-nonaktif { background: #ffe9ec; }
+.card-nonaktif h3 { color: #ff5b66; }
+
+.card-cowok { background: #eef7ff; }
+.card-cowok h3 { color: #2196f3; }
+
+.card-cewek { background: #fff0f5; }
+.card-cewek h3 { color: #e91e63; }
+
+.jurusan-box {
+    margin-top: 20px;
+    background: white;
+    padding: 18px;
+    border-radius: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+
+.jurusan-box h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.jurusan-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #f5f5f5;
+    font-size: 14px;
+}
+
+.jurusan-item:last-child {
+    border-bottom: none;
+}
+
+/* MODAL */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 999;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 350px;
+    background: white;
+    padding: 20px;
+    border-radius: 24px;
+}
+
+.modal-content input,
+.input-select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    background: #f5f5f5;
+    border-radius: 12px;
+    outline: none;
+    font-size: 14px;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.modal-buttons button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.cancel-btn {
+    background: #eee;
+    color: #555;
+}
+
+.save-btn {
+    background: linear-gradient(135deg, #ff4f95, #ff7eb6);
+    color: white;
+}
+
+/* FLOATING PLUS BUTTON */
+.fab {
+    position: fixed;
+    right: 20px;
+    bottom: 90px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff4f95, #ff7eb6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 22px;
+    box-shadow: 0 6px 18px rgba(255, 79, 149, 0.35);
+    z-index: 20;
+}
+
+/* NAVIGATION BOTTOM BAR */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    padding: 12px 0;
+    display: flex;
+    justify-content: space-around;
+    border-top-left-radius: 24px;
+    border-top-right-radius: 24px;
+    box-shadow: 0 -4px 15px rgba(0,0,0,0.04);
+    z-index: 10;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 12px;
+    color: #999;
+    gap: 4px;
+}
+
+.nav-item.active {
+    color: #ff4f95;
+    font-weight: 600;
+}
+
+.nav-item i {
+    font-size: 16px;
+    padding: 8px 16px;
+    border-radius: 12px;
+}
+
+.nav-item.active i {
+    background: linear-gradient(135deg, #ff4f95, #ff7eb6);
+    color: white;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #999;
+}
+
+.empty-state img {
+    width: 80px;
+    opacity: 0.5;
+    margin-bottom: 10px;
+}
+
+/* WARNING BOX */
+.warning-box {
+    display: none;
+    margin-top: 12px;
+    background: #ffe9ec;
+    color: #ff4f95;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* DETAIL MODAL */
+.detail-content {
+    text-align: center;
+}
+
+.detail-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.detail-avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid #ffd8e8;
+    margin-bottom: 12px;
+}
+
+.detail-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.detail-badge-status {
+    margin-top: 8px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.divider {
+    border: none;
+    border-top: 1px solid #f1f1f1;
+    margin: 18px 0;
+}
+
+.detail-body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    text-align: left;
+}
+
+.detail-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.detail-item i {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: #fff0f5;
+    color: #ff4f95;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.detail-item small {
+    color: #999;
+    font-size: 11px;
+}
+
+.detail-item p {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+.close-detail-btn {
+    width: 100%;
+    margin-top: 20px;
+    border: none;
+    padding: 12px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #ff4f95, #ff7eb6);
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* DELETE MODAL */
+.delete-confirm-content {
+    text-align: center;
+}
+
+.delete-icon-box {
+    width: 70px;
+    height: 70px;
+    border-radius: 20px;
+    background: #ffe9ec;
+    color: #ff5b66;
+    font-size: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 15px;
+}
+
+.confirm-delete-btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: #ff5b66;
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+}
